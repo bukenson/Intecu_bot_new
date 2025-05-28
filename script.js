@@ -211,25 +211,25 @@ If a user reports a problem specific to their department/building that general t
 - Cultural Studies/Music: Mr Tobi Akinwale, 08037694692
 - Civil: Dr. Mrs. Aboidun Odedoyin, 08060461341
 - Geology: Mr. Oluwabukola Adedayo, 08060072064
-- Health Centre: Mr Tolu Ogunmola, 08062394271 (Shared with Agric)
+- Health Centre: Mr Tolu Ogunmola, 08062394271
 - Pharmacy: Ms. Oluwatoyosi Ogundare, 08033630996
 - Education/PHE: Mr. Segun Kadiri, 08038494366
-- White House: Mr. Oluwabukola Adedayo, 08060072064 (Shared with Geology)
-- Arts: Mr. Richard Akinwale, 08037694692 (Shared with Cultural Studies/Music)
-- Computer Building: Mr. Opeyemi Akinwumi, 07030067255 (Shared with Nat. Hist. Museum)
-- Health Sciences: Mt. Tobi Olufemi, 08034605190 (Shared with New USB)
+- White House: Mr. Oluwabukola Adedayo, 08060072064 
+- Arts: Mr. Richard Akinwale, 08037694692 
+- Computer Building: Mr. Opeyemi Akinwumi, 07030067255 
+- Health Sciences: Mt. Tobi Olufemi, 08034605190 
 - CSL (Computer Science Labs?): Mrs. Opeyemi Daniyan, 08139660344
 - Biological Sciences: Mrs. Bosede Fasiku, 08035923843
 - Law: Mr Gabriel Folorunso, 07066264628
-- DSA - Chevron: Mr. Matthew Adefioye, 08033408904 (Shared with Architecture)
+- DSA - Chevron: Mr. Matthew Adefioye, 08033408904 
 - Old USB: Mr. Oluleke Komolafe, 08034009658
-- Yellow House: Mr. Segun Kadiri, 08038494366 (Shared with Education/PHE, IFEDS)
-- Admin: Mrs. Opeyemi Daniyan, 08139660344 (Shared with CSL)
-- Local government: Mrs. Bosede Fasiku, 08035923843 (Shared with Bio. Sci.)
-- IFEDS: Mr. Segun Kadiri, 08038494366 (Shared with Education/PHE, Yellow House)
-- Social Sciences: Mr. Gabriel Folorunso, 07066264628 (Shared with Law, Moot Court/First Bank)
-- New EDM: Mr. Tolu Ogunmola, 08062394271 (Shared with Agric, Health Centre)
-- Moot Court/First Bank: Mr. Gabriel Folorunso, 07066264628 (Shared with Law, Soc. Sci.)
+- Yellow House: Mr. Segun Kadiri, 08038494366
+- Admin: Mrs. Opeyemi Daniyan, 08139660344 
+- Local government: Mrs. Bosede Fasiku, 08035923843 
+- IFEDS: Mr. Segun Kadiri, 08038494366 
+- Social Sciences: Mr. Gabriel Folorunso, 07066264628 
+- New EDM: Mr. Tolu Ogunmola, 08062394271 
+- Moot Court/First Bank: Mr. Gabriel Folorunso, 07066264628 
 
 General Contact for other areas (if specific manager not listed or user unsure):
 Mr. Yunus Adejumo (08054149570) covers:
