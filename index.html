@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>INTECU Networking Assistant</title> <!-- Updated Title -->
+    <title>INTECU Networking Assistant</title>
     <link rel="stylesheet" href="style.css" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -19,39 +19,21 @@
         <div class="chat-header">
             <img src="logo.png" alt="INTECU Logo" class="header-logo">
             <div class="header-text">
-                <h1>INTECU Assistant</h1> <!-- Updated Name -->
-                <p>Your AI partner for networking solutions.</p> <!-- Updated Subtitle -->
+                <h1>INTECU Assistant</h1>
+                <p>Your AI partner for networking solutions.</p>
             </div>
         </div>
         <div class="chat-box" id="chat-box">
-            <!-- Example messages for styling preview -->
-            <div class="message bot">Hello! I'm INTECU, your networking assistant. How can I help you with TCP/IP today?</div>
-            <div class="message user">Can you explain the three-way handshake?</div>
-            <div class="message bot">
-                Certainly! The TCP three-way handshake is:
-                <ol>
-                    <li>SYN: Client sends a SYN segment to the server.</li>
-                    <li>SYN-ACK: Server responds with a SYN-ACK segment.</li>
-                    <li>ACK: Client sends an ACK segment back to the server.</li>
-                </ol>
-                This establishes the connection.
-            </div>
-            <div class="message bot">
-                Key OSI Layers:
-                <ul>
-                    <li>Physical</li>
-                    <li>Data Link</li>
-                    <li>Network</li>
-                    <li>Transport</li>
-                    <li>Session</li>
-                    <li>Presentation</li>
-                    <li>Application</li>
-                </ul>
-            </div>
+            <!-- Chat messages will be appended here by JavaScript -->
         </div>
         <div class="chat-input">
             <input type="text" id="user-input" placeholder="Ask about networking..." />
             <button onclick="sendMessage()" id="send-btn">
+                <!-- The onclick="sendMessage()" here is fine if sendMessage is a global function.
+                     However, it's generally better practice to add event listeners in JS.
+                     The script already adds one, so this inline handler is redundant but usually harmless
+                     unless it causes conflicts or `sendMessage` isn't globally accessible early enough.
+                     For now, let's keep it and ensure the JS listener is also robust. -->
                 <span>Send</span>
                 <svg class="send-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
