@@ -81,7 +81,7 @@ function showInitialWelcomeMessage() {
     }
     if (!sessionStorage.getItem('welcomeMessageShown')) {
         console.log("Showing initial welcome message.");
-        appendMessage("Hello! I'm INTECU, your AI assistant for ICT client services. I can help with networking, email, portal access, and other internet-related issues. How can I assist you today?", "bot");
+        appendMessage("Hello, welcome to INTECU. Im your Networking Assistant . How can i help you?", "bot");
         sessionStorage.setItem('welcomeMessageShown', 'true');
     }
 }
