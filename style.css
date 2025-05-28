@@ -1,0 +1,399 @@
+:root {
+    --logo-blue: #002B7F; /* Approximate blue from OAU logo */
+    --logo-gold: #FDB813; /* Approximate gold from OAU logo */
+    
+    --primary-bg: linear-gradient(135deg, #0a192f, #112240); /* Dark navy/space blue gradient */
+    --container-bg: rgba(17, 34, 64, 0.6); /* Darker, translucent blue for glass */
+    --container-border: rgba(255, 215, 0, 0.2); /* Subtle gold border for glass */
+    --header-bg: transparent; /* Header will be part of the glass */
+    --header-text-primary: #ccd6f6; /* Light blueish-gray for text */
+    --header-text-secondary: #8892b0; /* Muted text color */
+    
+    --chatbox-bg: transparent; /* Let container glass show through */
+    
+    --user-bubble-bg: var(--logo-gold);
+    --user-bubble-text: #000000; /* Black text on gold for contrast */
+    
+    --bot-bubble-bg: #112240; /* Darker bubble for bot */
+    --bot-bubble-text: var(--header-text-primary);
+    --bot-bubble-border: var(--logo-gold); /* Gold border for bot messages */
+
+    --input-area-bg: rgba(10, 25, 47, 0.85); /* Dark input area background */
+    --input-bg: rgba(17, 34, 64, 0.7);
+    --input-text: var(--header-text-primary);
+    --input-border: var(--logo-blue);
+    --input-focus-border: var(--logo-gold);
+    --input-placeholder: var(--header-text-secondary);
+
+    --button-bg: var(--logo-gold);
+    --button-text: var(--logo-blue); /* Dark blue text on gold button */
+    --button-hover-bg: #ffc733; /* Lighter gold on hover */
+
+    --scrollbar-thumb: var(--logo-gold);
+    --scrollbar-track: rgba(10, 25, 47, 0.5);
+
+    --shadow-light: rgba(2, 12, 27, 0.7);
+    --white: #ffffff; /* Kept for compatibility if needed */
+    --glass: var(--container-bg); /* Alias for existing var */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--primary-bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    color: var(--header-text-primary);
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 520px; /* Slightly wider */
+    background: var(--container-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); /* Safari */
+    border-radius: 24px; /* More pronounced rounding */
+    border: 1px solid var(--container-border);
+    box-shadow: 0 15px 45px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: all 0.4s ease;
+    height: 100%;
+    max-height: 90vh; /* Ensure it fits viewport */
+}
+
+.chat-header {
+    background: var(--header-bg);
+    color: var(--header-text-primary);
+    padding: 18px 25px; /* Adjusted padding */
+    display: flex; /* For logo and text alignment */
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--logo-gold); /* Gold accent line */
+}
+
+.header-logo {
+    height: 45px; /* Adjust size as needed */
+    width: auto;
+    flex-shrink: 0; /* Prevent logo from shrinking */
+}
+
+.header-text {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.chat-header h1 {
+    font-size: 1.5rem; /* Slightly larger */
+    font-weight: 600;
+    margin-bottom: 3px;
+    color: var(--white); /* Brighter for main title */
+}
+
+.chat-header p {
+    font-size: 0.85rem;
+    color: var(--header-text-secondary);
+    opacity: 1; /* Already controlled by color var */
+}
+
+.chat-box {
+    flex: 1;
+    padding: 20px; /* Increased padding */
+    overflow-y: auto;
+    background: var(--chatbox-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* Increased gap */
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for Webkit browsers */
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+.chat-box::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 10px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 10px;
+    border: 2px solid var(--scrollbar-track); /* Creates padding around thumb */
+}
+.chat-box::-webkit-scrollbar-thumb:hover {
+    background-color: var(--button-hover-bg);
+}
+
+
+.message {
+    padding: 12px 18px;
+    border-radius: 18px; /* Consistent rounding */
+    max-width: 85%; /* Allow slightly wider messages */
+    font-size: 0.9rem;
+    line-height: 1.5;
+    transition: all 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+    animation: fadeUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    word-wrap: break-word;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.user {
+    align-self: flex-end;
+    background: var(--user-bubble-bg);
+    color: var(--user-bubble-text);
+    border-bottom-right-radius: 6px; /* "Tail" effect */
+}
+
+.bot {
+    align-self: flex-start;
+    background: var(--bot-bubble-bg);
+    color: var(--bot-bubble-text);
+    border: 1px solid var(--bot-bubble-border);
+    border-bottom-left-radius: 6px; /* "Tail" effect */
+}
+
+/* --- CSS FOR LISTS (checked, looks good) --- */
+.bot ol,
+.bot ul {
+    padding-left: 1.5em; 
+    margin-left: 0;
+    margin-top: 0.5em; /* Add some space above lists */
+    list-style-position: outside; 
+}
+
+.bot li {
+    margin-left: 0; 
+    padding-left: 0.5em; /* Adjust if needed for marker visibility */
+    margin-bottom: 0.3em; /* Space between list items */
+    /* Original indent method can be kept if preferred, or simplify */
+    /* text-indent: -1.5em; */
+    /* padding-left: 1.5em; */
+}
+
+
+.chat-input {
+    display: flex;
+    padding: 15px 20px; /* Increased padding */
+    border-top: 1px solid var(--logo-gold); /* Gold accent line */
+    background: var(--input-area-bg);
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border: 1px solid var(--input-border);
+    border-radius: 12px; /* Consistent rounding */
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chat-input input::placeholder {
+    color: var(--input-placeholder);
+    opacity: 0.8;
+}
+
+.chat-input input:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px rgba(from var(--logo-gold) r g b / 0.3); /* Gold glow effect */
+}
+
+.chat-input button {
+    padding: 12px 18px; /* Adjusted padding */
+    font-size: 0.95rem;
+    font-weight: 500;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex; /* For icon and text */
+    align-items: center;
+    gap: 8px; /* Space between text and icon */
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.chat-input button .send-icon {
+    width: 18px;
+    height: 18px;
+    fill: var(--button-text); /* Icon color matches text */
+    transition: transform 0.3s ease;
+}
+
+.chat-input button:hover {
+    background: var(--button-hover-bg);
+    transform: translateY(-2px); /* Subtle lift effect */
+    box-shadow: 0 6px 12px rgba(from var(--logo-gold) r g b / 0.3);
+}
+.chat-input button:hover .send-icon {
+    transform: translateX(2px) rotate(-5deg);
+}
+
+.chat-input button:active {
+    transform: translateY(0px);
+    box-shadow: 0 3px 6px rgba(from var(--logo-gold) r g b / 0.2);
+}
+
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive Fix */
+@media screen and (max-width: 520px) { /* Adjusted breakpoint */
+    html, body {
+        height: 100%;
+        padding: 0;
+    }
+
+    .chat-container {
+        max-width: 100vw;
+        max-height: 100vh;
+        border-radius: 0;
+        height: 100%;
+        border-left: none;
+        border-right: none;
+    }
+
+    .chat-header {
+        padding: 15px;
+    }
+    .header-logo {
+        height: 35px;
+    }
+    .chat-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .chat-input {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .chat-input input {
+        width: 100%;
+    }
+
+    .chat-input button {
+        width: 100%;
+        justify-content: center; /* Center icon and text */
+    }
+}
+
+/* --- DARK MODE STYLES (adjusting from existing, now more of a 'Light Mode' if default is dark) --- */
+/* For this example, the default IS the 'dark/tech' theme. 
+   The toggle will switch to a 'lighter' variant. */
+
+.theme-toggle {
+    position: fixed; /* Changed from absolute for consistency */
+    top: 20px;
+    right: 20px;
+    z-index: 1001; /* Ensure it's above chat container */
+}
+.theme-toggle label {
+    cursor: pointer;
+    font-size: 1.5rem; /* Slightly larger */
+    padding: 5px;
+    border-radius: 50%;
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.theme-toggle label:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+body.light-mode {
+    /* Define light mode variables here, or override existing ones directly */
+    --primary-bg: linear-gradient(135deg, #e0eafc, #cfdef3); /* Light blueish gradient */
+    --container-bg: rgba(255, 255, 255, 0.7);
+    --container-border: rgba(0, 43, 127, 0.2); /* Subtle logo blue border */
+    --header-text-primary: #1a202c; /* Darker text for light bg */
+    --header-text-secondary: #4a5568;
+    
+    --bot-bubble-bg: #f0f4f8; 
+    --bot-bubble-text: var(--header-text-primary);
+    --bot-bubble-border: var(--logo-blue);
+
+    --input-area-bg: rgba(240, 244, 248, 0.9);
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --input-text: var(--header-text-primary);
+    --input-border: #cbd5e0;
+    --input-focus-border: var(--logo-blue);
+    --input-placeholder: #718096;
+
+    --button-bg: var(--logo-blue);
+    --button-text: var(--logo-gold);
+    --button-hover-bg: #0037a0; /* Darker blue on hover */
+
+    --scrollbar-thumb: var(--logo-blue);
+    --scrollbar-track: rgba(200, 200, 200, 0.5);
+    --shadow-light: rgba(100, 100, 150, 0.2);
+
+    color: var(--header-text-primary); /* Default text color for light mode */
+}
+
+body.light-mode .chat-header {
+    border-bottom-color: var(--logo-blue); /* Blue accent line */
+}
+
+body.light-mode .chat-header h1 {
+    color: var(--logo-blue); /* Main title in logo blue */
+}
+
+body.light-mode .chat-input {
+    border-top-color: var(--logo-blue); /* Blue accent line */
+}
+
+body.light-mode .chat-input input:focus {
+    box-shadow: 0 0 0 3px rgba(from var(--logo-blue) r g b / 0.3); /* Blue glow */
+}
+
+body.light-mode .chat-input button:hover {
+    box-shadow: 0 6px 12px rgba(from var(--logo-blue) r g b / 0.3);
+}
+body.light-mode .chat-input button:active {
+    box-shadow: 0 3px 6px rgba(from var(--logo-blue) r g b / 0.2);
+}
+
+/* Theme toggle text color change */
+body.light-mode .theme-toggle label {
+    color: var(--logo-blue);
+}
+.theme-toggle label { /* Default (dark theme) toggle color */
+    color: var(--logo-gold);
+}
