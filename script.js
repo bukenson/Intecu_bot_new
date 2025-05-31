@@ -4,21 +4,22 @@ const body = document.body;
 const sendBtn = document.getElementById('send-btn');
 const userInput = document.getElementById('user-input');
 const chatBox = document.getElementById('chat-box');
+const quickRepliesContainer = document.getElementById('quick-replies'); // FIX 1: Corrected getElementById
 
-console.log("Script started. DOM elements:", { themeToggle, body, sendBtn, userInput, chatBox });
+console.log("Script started. DOM elements:", { themeToggle, body, sendBtn, userInput, chatBox, quickRepliesContainer });
 
 // --- THEME TOGGLE ---
 try {
     const currentTheme = localStorage.getItem('theme');
     if (currentTheme === 'light') {
         body.classList.add('light-mode');
-        if (themeToggle) themeToggle.checked = true; // Check if themeToggle exists
+        if (themeToggle) themeToggle.checked = true;
         updateThemeIcon(true);
     } else {
         updateThemeIcon(false);
     }
 
-    if (themeToggle) { // Check if themeToggle exists before adding listener
+    if (themeToggle) {
         themeToggle.addEventListener('change', () => {
             body.classList.toggle('light-mode');
             let theme = 'dark';
@@ -38,7 +39,7 @@ try {
 
 function updateThemeIcon(isLightMode) {
     const label = document.querySelector('.theme-toggle label');
-    if (label) { // Check if label exists
+    if (label) {
         if (isLightMode) {
             label.textContent = '☀️';
         } else {
@@ -51,8 +52,10 @@ function updateThemeIcon(isLightMode) {
 
 // --- CHAT FUNCTIONALITY ---
 
-// IMPORTANT: REPLACE WITH YOUR ACTUAL GEMINI API KEY
-const API_KEY = "AIzaSyBI759Z-Pcb5ZFFfYqbsoytSd2ckGzakV8"; // <<<< MAKE SURE YOU REPLACE THIS!
+// IMPORTANT: REPLACE WITH YOUR ACTUAL, VALID GEMINI API KEY
+// The key previously in the script is EXPOSED if it was real.
+// Please invalidate it and use a new one.
+const API_KEY = "AIzaSyBhV2QLjzgIhjZPrcKE-cXE6c95ytt8tOo"; // FIX 5: Placeholder - USE YOUR NEW KEY
 
 const SYSTEM_INSTRUCTION = `You are INTECU Assistant, a specialized AI chatbot for the ICT client services section of Obafemi Awolowo University (OAU).
 Your primary role is to assist students and staff with common IT-related issues specifically for OAU.
@@ -77,6 +80,7 @@ Guidelines for your responses:
 - Keep responses relatively short and focused on the user's immediate problem.
 - When referencing subnet managers, provide their name, department, and phone contact from the list.
 - Always prioritize solutions from the OAU-specific FAQ before providing general advice.
+- **SPECIFIC CONTACTS: For Email issues or General Internet connectivity problems that are not resolved by basic troubleshooting or are not specific to a department's subnet, advise users to contact Ms. Ogundare (Pharmacy, 08033630996) or Mrs. Fasiku (Biological Sciences/Local Government, 08035923843). Prioritize referring to these contacts for these specific issue types after initial troubleshooting from the FAQ.**
 
 --- OAU SPECIFIC KNOWLEDGE BASE ---
 
@@ -243,6 +247,65 @@ If a user's issue cannot be resolved with the FAQ and isn't clearly a subnet man
 `;
 
 
+// Quick Reply Options
+const quickReplyOptions = [
+    { text: "Can't connect to Wi-Fi", query: "I can't connect to the OAU Wi-Fi." },
+    { text: "Internet login issue", query: "I have a problem with the internet login page gateway.oauife.edu.ng." },
+    { text: "Email problem", query: "I'm having trouble with my OAU email." },
+    { text: "INTECU Access Card", query: "Tell me about INTECU Access Cards." },
+    { text: "Slow internet", query: "My internet connection is very slow." },
+    { text: "Portal login problem", query: "I can't log into the university portal." }
+];
+
+function displayQuickReplies() {
+    if (!quickRepliesContainer) {
+        console.warn("Quick replies container not found.");
+        return;
+    }
+    quickRepliesContainer.innerHTML = ''; // Clear existing buttons
+    quickReplyOptions.forEach(option => {
+        const button = document.createElement('button');
+        button.classList.add('quick-reply-btn');
+        button.textContent = option.text;
+        button.onclick = () => handleQuickReply(option.query);
+        quickRepliesContainer.appendChild(button);
+    });
+    quickRepliesContainer.style.display = 'flex'; // Ensure it's visible
+}
+
+function handleQuickReply(query) {
+    if (!userInput || !quickRepliesContainer) {
+        console.error("User input or quick replies container not found in handleQuickReply.");
+        return;
+    }
+    appendMessage(query, 'user');
+    userInput.value = '';
+    setLoadingState(true);
+    quickRepliesContainer.style.display = 'none';
+
+    if (API_KEY === "YOUR_VALID_GEMINI_API_KEY" || !API_KEY) { // Ensure placeholder matches the one above
+        console.warn("API Key is not configured!");
+        appendMessage("API Key not configured. Please ensure the API key is correctly set in the script. For now, I can only echo: " + query, "bot");
+        setLoadingState(false);
+        return;
+    }
+
+    console.log("Attempting to get Gemini response for quick reply:", query);
+    getGeminiResponse(query)
+        .then(botResponseText => {
+            console.log("Received raw response from getGeminiResponse for quick reply:", botResponseText);
+            appendMessage(botResponseText, 'bot');
+        })
+        .catch(error => {
+            console.error("Error in handleQuickReply (fetching/processing Gemini response):", error);
+            appendMessage(`Sorry, I encountered an error trying to respond. Please check the console for details. (Error: ${error.message})`, 'bot');
+        })
+        .finally(() => {
+            console.log("handleQuickReply finally block: setting loading state to false.");
+            setLoadingState(false);
+        });
+}
+
 function showInitialWelcomeMessage() {
     if (!chatBox) {
         console.error("Chatbox element not found for welcome message.");
@@ -250,7 +313,8 @@ function showInitialWelcomeMessage() {
     }
     if (!sessionStorage.getItem('welcomeMessageShown')) {
         console.log("Showing initial welcome message.");
-        appendMessage("Hello, welcome to INTECU. Im your Networking Assistant . How can i help you?", "bot");
+        appendMessage("Hello! I'm INTECU, your AI assistant for ICT client services. What issue are you facing today?", "bot");
+        displayQuickReplies();
         sessionStorage.setItem('welcomeMessageShown', 'true');
     }
 }
@@ -270,9 +334,10 @@ async function sendMessage() {
 
     appendMessage(messageText, 'user');
     userInput.value = '';
+    if (quickRepliesContainer) quickRepliesContainer.style.display = 'none';
     setLoadingState(true);
 
-    if (API_KEY === "YOUR_GEMINI_API_KEY" || !API_KEY) {
+    if (API_KEY === "YOUR_VALID_GEMINI_API_KEY" || !API_KEY) { // Ensure placeholder matches
         console.warn("API Key is not configured!");
         appendMessage("API Key not configured. Please ensure the API key is correctly set in the script. For now, I can only echo: " + messageText, "bot");
         setLoadingState(false);
@@ -295,12 +360,15 @@ async function sendMessage() {
 
 async function getGeminiResponse(userMessage) {
     console.log("getGeminiResponse called with message:", userMessage);
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`;
-    console.log("Requesting Gemini API URL:", url.replace(API_KEY, "YOUR_API_KEY_HIDDEN")); // Hide key in log
+    // FIX 3: Using a generally available and efficient model.
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${API_KEY}`;
+    // If gemini-1.5-flash-latest causes issues, try 'gemini-1.0-pro'
+    // const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.0-pro:generateContent?key=${API_KEY}`;
+    console.log("Requesting Gemini API URL:", url.replace(API_KEY, "YOUR_API_KEY_HIDDEN"));
 
     const payload = {
         contents: [{ parts: [{ text: SYSTEM_INSTRUCTION }, { text: `User query: ${userMessage}` }] }],
-        generationConfig: { temperature: 0.7, maxOutputTokens: 1024 },
+        generationConfig: { temperature: 0.7, maxOutputTokens: 2048 }, // Increased maxOutputTokens slightly
         safetySettings: [
             { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
             { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
@@ -308,7 +376,7 @@ async function getGeminiResponse(userMessage) {
             { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" }
         ]
     };
-    console.log("Gemini API Payload:", JSON.stringify(payload).substring(0, 500) + "..."); // Log part of payload
+    console.log("Gemini API Payload (first 500 chars):", JSON.stringify(payload).substring(0, 500) + "...");
 
     try {
         const response = await fetch(url, {
@@ -319,14 +387,13 @@ async function getGeminiResponse(userMessage) {
         console.log("Gemini API raw response status:", response.status, response.statusText);
 
         if (!response.ok) {
-            let errorDataText = await response.text(); // Get text first, might not be JSON
+            let errorDataText = await response.text();
             console.error("Gemini API Error Full Response Text:", errorDataText);
             let errorMessage = `API Error ${response.status}: ${response.statusText}.`;
             try {
                 const errorDataJson = JSON.parse(errorDataText);
                 errorMessage = `API Error ${response.status}: ${errorDataJson.error?.message || errorDataText}`;
             } catch (e) {
-                // If parsing as JSON fails, use the text.
                 errorMessage = `API Error ${response.status}: ${errorDataText}`;
             }
             throw new Error(errorMessage);
@@ -350,7 +417,7 @@ async function getGeminiResponse(userMessage) {
         }
     } catch (error) {
         console.error("Error during fetch or processing in getGeminiResponse:", error);
-        throw error; // Re-throw to be caught by sendMessage's catch block
+        throw error;
     }
 }
 
@@ -359,59 +426,77 @@ function convertMarkdownToHtml(md) {
         console.warn("Markdown input is not a string, returning empty.", md);
         return "";
     }
-    console.log("Converting Markdown to HTML. Input:", md.substring(0, 100) + "...");
+    console.log("Converting Markdown to HTML. Input (first 100 chars):", md.substring(0, 100) + "...");
     let html = md;
 
-    html = escapeHtml(html);
+    html = escapeHtml(html); // Apply HTML escaping first
 
-    // Code blocks (```text ... ```)
+    // Code blocks (```text ... ```) - handle optional language
     html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
-        const languageClass = lang ? `language-${lang}` : '';
+        const languageClass = lang ? `language-${lang.trim()}` : ''; // Trim lang
         return `<pre><code class="${languageClass}">${code.trim()}</code></pre>`;
     });
-    html = html.replace(/`([^`]+)`/g, '<code>$1</code>'); // Inline code
+    // Inline code (`text`)
+    html = html.replace(/`([^`]+?)`/g, '<code>$1</code>'); // Non-greedy match
 
-    // Bold & Italics (order matters slightly for nested cases if not careful, but usually fine)
-    html = html.replace(/\*\*(.*?)\*\*|__(.*?)__/g, '<strong>$1$2</strong>');
-    html = html.replace(/\*(.*?)\*|_(.*?)_/g, '<em>$1$2</em>');
-    html = html.replace(/~~(.*?)~~/g, '<del>$1</del>'); // Strikethrough
+    // Bold: **text** or __text__
+    html = html.replace(/\*\*(.+?)\*\*|__(.+?)__/g, '<strong>$1$2</strong>'); // Non-greedy
+    // Italics: *text* or _text_
+    html = html.replace(/\*(.+?)\*|_(.+?)_/g, '<em>$1$2</em>'); // Non-greedy
+    // Strikethrough: ~~text~~
+    html = html.replace(/~~(.+?)~~/g, '<del>$1</del>'); // Non-greedy
 
-    // Lists (simplified, assumes lists are not interleaved without separation)
-    // Unordered lists
-    html = html.replace(/^\s*[\*\-\+]\s+(.*)/gm, '<ul><li>$1</li></ul>');
-    html = html.replace(/<\/ul>\s*<ul>/g, ''); // Merge adjacent <ul>
-    // Ordered lists
-    html = html.replace(/^\s*\d+\.\s+(.*)/gm, '<ol><li>$1</li></ol>');
-    html = html.replace(/<\/ol>\s*<ol>/g, ''); // Merge adjacent <ol>
-    // Refine list items if they got individual <ul> or <ol> wrappers from simple regex
-    html = html.replace(/<\/ul><ul><li>/g, '<li>');
-    html = html.replace(/<\/ol><ol><li>/g, '<li>');
+    // Improved Lists: Process line by line to build list structures
+    const lines = html.split('\n');
+    let inUl = false;
+    let inOl = false;
+    let newHtmlLines = [];
+
+    for (let i = 0; i < lines.length; i++) {
+        let line = lines[i];
+        let isUlItem = /^\s*[\*\-\+]\s+(.*)/.exec(line);
+        let isOlItem = /^\s*\d+\.\s+(.*)/.exec(line);
+
+        if (isUlItem) {
+            if (inOl) { newHtmlLines.push('</ol>'); inOl = false; }
+            if (!inUl) { newHtmlLines.push('<ul>'); inUl = true; }
+            newHtmlLines.push(`<li>${isUlItem[1].trim()}</li>`);
+        } else if (isOlItem) {
+            if (inUl) { newHtmlLines.push('</ul>'); inUl = false; }
+            if (!inOl) { newHtmlLines.push('<ol>'); inOl = true; }
+            newHtmlLines.push(`<li>${isOlItem[1].trim()}</li>`);
+        } else {
+            if (inUl) { newHtmlLines.push('</ul>'); inUl = false; }
+            if (inOl) { newHtmlLines.push('</ol>'); inOl = false; }
+            // Only add line if it's not empty or just whitespace, to avoid excessive <br>
+            if (line.trim() !== '') {
+                 // Avoid adding <br> if it's part of a <pre> block (already handled)
+                if (!newHtmlLines.some(l => l.startsWith('<pre>')) || newHtmlLines.every(l => l.includes('</pre>'))) {
+                   newHtmlLines.push(line + (i < lines.length -1 && lines[i+1].trim() !== '' && !/^\s*([\*\-\+]|\d+\.)\s+/.test(lines[i+1]) ? '<br>' : ''));
+                } else {
+                    newHtmlLines.push(line);
+                }
+            }
+        }
+    }
+    if (inUl) newHtmlLines.push('</ul>');
+    if (inOl) newHtmlLines.push('</ol>');
+    html = newHtmlLines.join('');
 
 
-    // Paragraphs (simple: treat double newlines as paragraph breaks)
-    // This is tricky. If Gemini already formats well with single newlines, this might be too much.
-    // For now, let's ensure newlines become <br> for general text.
-    html = html.replace(/\n\n+/g, '</p><p>'); // Double newlines
-    html = html.replace(/\n/g, '<br>'); // Single newlines
+    // Remove <br> tags that might be incorrectly placed by simple \n replacement,
+    // especially if lists are now handled more robustly.
+    html = html.replace(/<li><br\s*\/?>/gi, '<li>');
+    html = html.replace(/<br\s*\/?>\s*<\/li>/gi, '</li>');
+    // Clean up <br>s inside <pre> - pre should respect original newlines. This is complex with the current split/join.
+    // The initial ``` block replacement should handle newlines within <pre> correctly.
 
-    // Cleanup: remove <br> immediately inside/after <p>, <ul>, <ol>, <li>, <pre>
-    html = html.replace(/<(p|ul|ol|li|pre)(.*?)><br\s*\/?>/gi, '<$1$2>');
-    html = html.replace(/<br\s*\/?>\s*<\/(p|ul|ol|li|pre)>/gi, '</$1>');
-    // Add <p> tags if content doesn't seem to be in a block
-    // This is complex. Let's rely on <br> for now. If content is not wrapped in p, div takes care of it.
-    // If no block tags present, wrap it all in a P tag?
-    // if (!html.match(/<(ul|ol|li|p|pre|h[1-6])>/i)) {
-    //    html = `<p>${html}</p>`;
-    // }
-    // Remove leading/trailing <p><br></p> that might be empty.
-    html = html.replace(/^<p><br\s*\/?>\s*<\/p>|<p><br\s*\/?>\s*<\/p>$/gi, '');
-
-
-    console.log("Converted HTML output:", html.substring(0, 100) + "...");
+    console.log("Converted HTML output (first 100 chars):", html.substring(0, 100) + "...");
     return html;
 }
 
-function escapeHtml(unsafe) {
+
+function escapeHtml(unsafe) { // FIX 4: Correct HTML entity replacements
     if (typeof unsafe !== 'string') return '';
     return unsafe
         .replace(/&/g, "&")
@@ -426,7 +511,7 @@ function appendMessage(text, sender) {
         console.error("Chatbox element not found in appendMessage.");
         return;
     }
-    console.log(`Appending message from ${sender}:`, text.substring(0, 100) + "...");
+    console.log(`Appending message from ${sender}:`, typeof text === 'string' ? text.substring(0, 100) + "..." : text);
     const messageElement = document.createElement('div');
     messageElement.classList.add('message', sender);
     messageElement.innerHTML = text;
@@ -443,12 +528,12 @@ function setLoadingState(isLoading) {
     userInput.disabled = isLoading;
     sendBtn.disabled = isLoading;
     const sendButtonText = sendBtn.querySelector('span');
-    if (sendButtonText) { // Check if span exists
+    if (sendButtonText) {
         if (isLoading) {
             sendButtonText.textContent = '...';
         } else {
             sendButtonText.textContent = 'Send';
-            userInput.focus(); // Re-focus only when not loading
+            userInput.focus();
         }
     } else {
         console.warn("Send button text span not found.");
@@ -456,9 +541,9 @@ function setLoadingState(isLoading) {
 }
 
 // Event Listeners
-if (userInput) { // Check if userInput exists
+if (userInput) {
     userInput.addEventListener('keypress', function (event) {
-        if (event.key === 'Enter' && !sendBtn.disabled) {
+        if (event.key === 'Enter' && (!sendBtn || !sendBtn.disabled)) {
             console.log("Enter key pressed.");
             event.preventDefault();
             sendMessage();
@@ -468,16 +553,8 @@ if (userInput) { // Check if userInput exists
     console.error("User input element not found for keypress listener.");
 }
 
-// The onclick in HTML is one way; this is another. Good to have one primary way.
-// Let's rely on this JS listener primarily and remove the HTML onclick if it causes issues.
-// For now, it's fine as long as sendMessage is global.
-if (sendBtn) { // Check if sendBtn exists
-    // sendBtn.onclick = sendMessage; // This would override the HTML one.
-    // If the HTML onclick="sendMessage()" is present, we don't strictly need this,
-    // but good practice to manage events in JS. If we keep HTML onclick, make sure sendMessage is global.
-    // The original HTML had onclick="sendMessage()". The button also has an ID.
-    // Let's ensure our `sendMessage` is available and this listener doesn't conflict.
-    // If `sendMessage` is defined globally like it is here, the HTML `onclick` will work.
+if (sendBtn) {
+    sendBtn.addEventListener('click', sendMessage); // This is the primary event listener
 } else {
     console.error("Send button element not found for click listener.");
 }
@@ -495,5 +572,3 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 console.log("Script finished loading initial setup.");
-// If the HTML onclick="sendMessage()" is used, ensure sendMessage is globally accessible
-// (which it is, as it's not inside an IIFE or module without export).

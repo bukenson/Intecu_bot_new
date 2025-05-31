@@ -18,7 +18,7 @@
 
     <div class="chat-container">
         <div class="chat-header">
-            <img src="logo.png" alt="INTECU Logo" class="header-logo">
+            <img src="logo.png" alt="INTECU Logo" class="header-logo"> <!-- Ensure 'logo.png' exists or use 'oau-logo.png' -->
             <div class="header-text">
                 <h1>INTECU Assistant</h1>
                 <p>Your AI partner for networking solutions.</p>
@@ -27,14 +27,12 @@
         <div class="chat-box" id="chat-box">
             <!-- Chat messages will be appended here by JavaScript -->
         </div>
+        <div class="quick-replies-container" id="quick-replies">
+            <!-- Quick reply buttons will be injected here by JavaScript -->
+        </div>
         <div class="chat-input">
             <input type="text" id="user-input" placeholder="Ask about networking..." />
-            <button onclick="sendMessage()" id="send-btn">
-                <!-- The onclick="sendMessage()" here is fine if sendMessage is a global function.
-                     However, it's generally better practice to add event listeners in JS.
-                     The script already adds one, so this inline handler is redundant but usually harmless
-                     unless it causes conflicts or `sendMessage` isn't globally accessible early enough.
-                     For now, let's keep it and ensure the JS listener is also robust. -->
+            <button id="send-btn"> <!-- FIX 2: Removed inline onclick -->
                 <span>Send</span>
                 <svg class="send-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>

@@ -71,6 +71,7 @@ body {
     transition: all 0.4s ease;
     height: 100%;
     max-height: 90vh; /* Ensure it fits viewport */
+    flex-shrink: 0;
 }
 
 .chat-header {
@@ -116,6 +117,7 @@ body {
     flex-direction: column;
     gap: 18px; /* Increased gap */
     scroll-behavior: smooth;
+    flex-grow: 1;
 }
 
 /* Custom Scrollbar for Webkit browsers */
@@ -248,6 +250,63 @@ body {
 .chat-input button:active {
     transform: translateY(0px);
     box-shadow: 0 3px 6px rgba(from var(--logo-gold) r g b / 0.2);
+}
+
+/* --- QUICK REPLIES STYLING --- */
+.quick-replies-container {
+    padding: 5px 15px 10px 15px; /* Add some padding around the buttons */
+    display: flex;
+    flex-wrap: wrap; /* Allow buttons to wrap to the next line */
+    gap: 8px; /* Space between buttons */
+    justify-content: flex-start; /* Align buttons to the start for bot messages */
+    background: var(--input-area-bg); /* Match chat input area bg for consistency */
+    border-top: 1px solid var(--logo-gold); /* Optional: if you want a separator */
+    flex-shrink: 0; /* Prevent it from shrinking */
+}
+
+.quick-reply-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    background-color: var(--bot-bubble-bg); /* Use bot bubble color or a distinct one */
+    color: var(--bot-bubble-text);
+    border: 1px solid var(--bot-bubble-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.quick-reply-btn:hover {
+    background-color: var(--logo-gold); /* Gold on hover */
+    color: var(--logo-blue);
+    border-color: var(--logo-blue);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Light mode adjustments for quick replies */
+body.light-mode .quick-replies-container {
+    background: var(--input-area-bg); /* Light mode input area bg */
+    border-top: 1px solid var(--logo-blue); /* Optional separator */
+}
+
+body.light-mode .quick-reply-btn {
+    background-color: var(--bot-bubble-bg); /* Light mode bot bubble */
+    color: var(--bot-bubble-text);
+    border: 1px solid var(--bot-bubble-border);
+}
+
+body.light-mode .quick-reply-btn:hover {
+    background-color: var(--logo-blue);
+    color: var(--logo-gold);
+    border-color: var(--logo-gold);
+}
+
+/* Adjust chat input border if quick replies has a top border too */
+/* This depends on your visual preference */
+.quick-replies-container + .chat-input {
+    /* If quick-replies has a border-top, chat-input might not need one, or it might look doubled */
+    /* border-top: none; */ /* Uncomment if you want to remove chat-input's top border */
 }
 
 
