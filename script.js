@@ -55,7 +55,7 @@ function updateThemeIcon(isLightMode) {
 // IMPORTANT: REPLACE WITH YOUR ACTUAL, VALID GEMINI API KEY
 // The key previously in the script is EXPOSED if it was real.
 // Please invalidate it and use a new one.
-const API_KEY = "AIzaSyBhV2QLjzgIhjZPrcKE-cXE6c95ytt8tOo"; // FIX 5: Placeholder - USE YOUR NEW KEY
+const API_KEY = "AIzaSyBhV2QLjzgIhjZPrcKE-cXE6c95ytt8tOo"; 
 
 const SYSTEM_INSTRUCTION = `You are INTECU Assistant, a specialized AI chatbot for the ICT client services section of Obafemi Awolowo University (OAU).
 Your primary role is to assist students and staff with common IT-related issues specifically for OAU.
@@ -80,8 +80,8 @@ Guidelines for your responses:
 - Keep responses relatively short and focused on the user's immediate problem.
 - When referencing subnet managers, provide their name, department, and phone contact from the list.
 - Always prioritize solutions from the OAU-specific FAQ before providing general advice.
-- **SPECIFIC CONTACTS: For Email issues or General Internet connectivity problems that are not resolved by basic troubleshooting or are not specific to a department's subnet, advise users to contact Ms. Ogundare (Pharmacy, 08033630996) or Mrs. Fasiku (Biological Sciences/Local Government, 08035923843). Prioritize referring to these contacts for these specific issue types after initial troubleshooting from the FAQ.**
 
+- **For email issues and internet reset password please advise users to contact Ms. Ogundare (08033630996) or Mrs. Fasiku (08035923843) of if they can come to the INTECU office, they should check room 3 at the INTECU Office**
 --- OAU SPECIFIC KNOWLEDGE BASE ---
 
 **SECTION 1: GENERAL NETWORKING AND INTERNET FAQ**
@@ -254,7 +254,7 @@ const quickReplyOptions = [
     { text: "Email problem", query: "I'm having trouble with my OAU email." },
     { text: "INTECU Access Card", query: "Tell me about INTECU Access Cards." },
     { text: "Slow internet", query: "My internet connection is very slow." },
-    { text: "Portal login problem", query: "I can't log into the university portal." }
+    { text: "E-Portal login problem", query: "I can't log into the university portal." }
 ];
 
 function displayQuickReplies() {
@@ -313,7 +313,7 @@ function showInitialWelcomeMessage() {
     }
     if (!sessionStorage.getItem('welcomeMessageShown')) {
         console.log("Showing initial welcome message.");
-        appendMessage("Hello! I'm INTECU, your AI assistant for ICT client services. What issue are you facing today?", "bot");
+        appendMessage("Hello! I'm INTECU virtual assistant, your assistant for ICT client services. What issue are you facing today?", "bot");
         displayQuickReplies();
         sessionStorage.setItem('welcomeMessageShown', 'true');
     }
