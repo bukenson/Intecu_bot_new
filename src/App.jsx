@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
-import './App.css';
+import './App.css'; // Make sure this CSS file exists and is correctly linked
 
 const App = () => {
   const [messages, setMessages] = useState([]);
   const [userInput, setUserInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(true); // Default to dark mode
   const [showQuickReplies, setShowQuickReplies] = useState(false);
   const [welcomeShown, setWelcomeShown] = useState(false);
   const chatBoxRef = useRef(null);
@@ -21,7 +21,7 @@ const App = () => {
   ];
 
   // System instruction for the AI
- const SYSTEM_INSTRUCTION = `You are INTECU Virtual Assistant, a specialized AI chatbot for the ICT client services section of Obafemi Awolowo University (OAU).
+  const SYSTEM_INSTRUCTION = `You are INTECU Virtual Assistant, a specialized AI chatbot for the ICT client services section of Obafemi Awolowo University (OAU).
 Your primary role is to assist students and staff with common IT-related issues specifically for OAU.
 Focus exclusively on providing helpful information and troubleshooting steps for the following topics, using the provided OAU-specific knowledge:
 
@@ -222,6 +222,7 @@ When you contact them, please provide:
 - Civil: Dr. Mrs. Aboidun Odedoyin, 08060461341
 - Geology: Mr. Oluwabukola Adedayo, 08060072064
 - Health Centre: Mr Tolu Ogunmola, 08062394271
+- Pharmacy: Ms. Oluwatoyosi Ogundare, 08033630996 
 - Education/PHE: Mr. Segun Kadiri, 08038494366
 - White House: Mr. Oluwabukola Adedayo, 08060072064 
 - Arts: Mr. Richard Akinwale, 08037694692 
@@ -248,76 +249,72 @@ Mr. Yunus Adejumo (08054149570) covers:
 
 If a user's issue cannot be resolved with the FAQ and isn't clearly a subnet manager issue they should visit INTECU office
 
-if they need direct password resets(not for access card) or account checks for their staff/student credentials only, direct them to visit the INTECU office, in person.
+if they need direct password resets(not for access card) or account checks for their staff/student credentials only, direct them to visit the INTECU office, Room 3, in person.
 --- END OF OAU SPECIFIC KNOWLEDGE BASE ---
 `;
   // Initialize theme and welcome message
   useEffect(() => {
-    // Check saved theme preference
-    const savedTheme = localStorage.getItem('theme');
+    const savedTheme = localStorage.getItem('intecuVirtualAssistantTheme'); // Use a unique key for this app
     if (savedTheme === 'light') {
       setIsDarkMode(false);
+      document.body.classList.add('light-mode'); // Apply to body for global styles if needed
+    } else {
+      document.body.classList.remove('light-mode'); // Ensure it's removed if not light
     }
 
-    // Show welcome message if not shown before
-    if (!welcomeShown) {
+    if (!sessionStorage.getItem('intecuWelcomeShown')) { // Use a unique session key
       setMessages([{
-        text: "Hello! I'm INTECU virtual assistant, your assistant for ICT client services. What issue are you facing today?",
+        text: "Hello! I'm INTECU Virtual Assistant, your assistant for ICT client services. What issue are you facing today?",
         sender: 'bot',
         id: Date.now()
       }]);
       setShowQuickReplies(true);
-      setWelcomeShown(true);
     }
-  }, [welcomeShown]);
+  }, []); // Removed welcomeShown from dependency to avoid re-triggering on state change
 
-  // Auto-scroll to bottom when new messages are added
+  // Auto-scroll to bottom
   useEffect(() => {
     if (chatBoxRef.current) {
       chatBoxRef.current.scrollTop = chatBoxRef.current.scrollHeight;
     }
   }, [messages]);
 
-  // Theme toggle
+  // Theme toggle effect
+  useEffect(() => {
+    if (isDarkMode) {
+      document.body.classList.remove('light-mode'); // Or your main app container if body isn't used
+      localStorage.setItem('intecuVirtualAssistantTheme', 'dark');
+    } else {
+      document.body.classList.add('light-mode');
+      localStorage.setItem('intecuVirtualAssistantTheme', 'light');
+    }
+  }, [isDarkMode]);
+
   const toggleTheme = () => {
-    const newTheme = !isDarkMode;
-    setIsDarkMode(newTheme);
-    localStorage.setItem('theme', newTheme ? 'dark' : 'light');
+    setIsDarkMode(prevMode => !prevMode);
   };
 
-  // Convert markdown to HTML
   const convertMarkdownToHtml = (md) => {
     if (typeof md !== 'string') return "";
-    
-    let html = md;
-    
-    // Escape HTML first
-    html = html
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
 
-    // Code blocks
+    let html = md;
+
+    html = html
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, "&quot;")
+        .replace(/'/g, "'");
+
     html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
       const languageClass = lang ? `language-${lang.trim()}` : '';
       return `<pre><code class="${languageClass}">${code.trim()}</code></pre>`;
     });
-
-    // Inline code
     html = html.replace(/`([^`]+?)`/g, '<code>$1</code>');
-
-    // Bold
     html = html.replace(/\*\*(.+?)\*\*|__(.+?)__/g, '<strong>$1$2</strong>');
-
-    // Italics
     html = html.replace(/\*(.+?)\*|_(.+?)_/g, '<em>$1$2</em>');
-
-    // Strikethrough
     html = html.replace(/~~(.+?)~~/g, '<del>$1</del>');
 
-    // Lists
     const lines = html.split('\n');
     let inUl = false;
     let inOl = false;
@@ -340,22 +337,47 @@ if they need direct password resets(not for access card) or account checks for t
         if (inUl) { newHtmlLines.push('</ul>'); inUl = false; }
         if (inOl) { newHtmlLines.push('</ol>'); inOl = false; }
         if (line.trim() !== '') {
-          newHtmlLines.push(line + (i < lines.length - 1 && lines[i + 1].trim() !== '' && !/^\s*([*+-]|\d+\.)\s+/.test(lines[i + 1]) ? '<br>' : ''));
+          let endsInList = /<\/(ul|ol)>$/.test(newHtmlLines[newHtmlLines.length - 1] || "");
+          let nextLineIsList = i < lines.length - 1 && /^\s*([*+-]|\d+\.)\s+/.test(lines[i + 1]);
+          let currentLineIsPre = /<pre>/.test(line); // Simplistic check for pre
+
+          if (currentLineIsPre || newHtmlLines.some(l => l.startsWith('<pre>')) && !newHtmlLines.some(l => l.includes('</pre>'))) {
+            newHtmlLines.push(line); // Add raw line if inside pre or is pre
+          } else if (!endsInList && !nextLineIsList && i < lines.length - 1 && lines[i + 1].trim() !== '') {
+            newHtmlLines.push(line + '<br>');
+          }
+          else {
+            newHtmlLines.push(line);
+          }
+        } else if (newHtmlLines.length > 0 && !/<\/(ul|ol|li|p|pre)>$/.test(newHtmlLines[newHtmlLines.length - 1]) && !/^\s*$/.test(newHtmlLines[newHtmlLines.length - 1])) {
+          // Add a <br> for an empty line if the previous line wasn't empty and wasn't a block closing.
+          // This helps create paragraph breaks from double newlines.
+          // newHtmlLines.push('<br>'); 
+          // This part is tricky and might need more refinement based on typical LLM output for paragraphs.
+          // Often, LLMs use \n\n for paragraphs. The current split and conditional <br> might handle it.
         }
       }
     }
     if (inUl) newHtmlLines.push('</ul>');
     if (inOl) newHtmlLines.push('</ol>');
-    
-    return newHtmlLines.join('');
+
+    // Remove leading/trailing <br> tags that might have been added excessively
+    let finalHtml = newHtmlLines.join('');
+    finalHtml = finalHtml.replace(/^<br\s*\/?>|<br\s*\/?>$/gi, '');
+    // Remove <br> before block elements if they sneaked in
+    finalHtml = finalHtml.replace(/<br\s*\/?>\s*<(ul|ol|li|p|pre|h[1-6])/gi, '<$1');
+
+
+    return finalHtml;
   };
 
-  // Get Gemini AI response
   const getGeminiResponse = async (userMessage) => {
-    const API_KEY = "AIzaSyBhV2QLjzgIhjZPrcKE-cXE6c95ytt8tOo";
-    
+    // IMPORTANT: Replace with your actual API Key or use environment variables
+    const API_KEY ="AIzaSyBhV2QLjzgIhjZPrcKE-cXE6c95ytt8tOo"; // For Vite/Create React App
+
     if (!API_KEY) {
-      throw new Error('API Key not configured. Please set REACT_APP_GEMINI_API_KEY in your environment variables.');
+      // Do not throw error here, instead return a message to the user
+      return "API Key not configured. The admin needs to set it up for me to work!";
     }
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${API_KEY}`;
@@ -379,33 +401,35 @@ if they need direct password resets(not for access card) or account checks for t
       });
 
       if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`API Error ${response.status}: ${errorText}`);
+        const errorData = await response.json().catch(() => ({ error: { message: "Failed to parse API error response." } }));
+        console.error("Gemini API Error Full Response:", errorData);
+        // Return a user-friendly error message instead of throwing
+        return `API Error ${response.status}: ${errorData.error?.message || 'Unknown error from AI service.'}`;
       }
 
       const data = await response.json();
 
       if (data.candidates && data.candidates.length > 0 &&
-          data.candidates[0].content && data.candidates[0].content.parts &&
-          data.candidates[0].content.parts.length > 0) {
+        data.candidates[0].content && data.candidates[0].content.parts &&
+        data.candidates[0].content.parts.length > 0) {
         const rawText = data.candidates[0].content.parts[0].text;
         return convertMarkdownToHtml(rawText);
       } else if (data.promptFeedback && data.promptFeedback.blockReason) {
         return `I'm sorry, I cannot provide a response to that query due to content policy (${data.promptFeedback.blockReason}). Please try rephrasing your question or ask about a different IT topic.`;
       } else {
-        throw new Error("Received an unexpected or empty response structure from the AI.");
+        console.warn("Unexpected Gemini response structure:", data);
+        return "Sorry, I received an unusual response from the AI service. Please try again.";
       }
     } catch (error) {
       console.error("Error in getGeminiResponse:", error);
-      throw error;
+      // Return a user-friendly error message
+      return `An unexpected error occurred while contacting the AI service: ${error.message}. Please try again later.`;
     }
   };
 
-  // Send message
   const sendMessage = async (messageText = userInput.trim()) => {
     if (!messageText) return;
 
-    // Add user message
     const userMessage = {
       text: messageText,
       sender: 'user',
@@ -417,33 +441,21 @@ if they need direct password resets(not for access card) or account checks for t
     setShowQuickReplies(false);
     setIsLoading(true);
 
-    try {
-      const botResponseText = await getGeminiResponse(messageText);
-      const botMessage = {
-        text: botResponseText,
-        sender: 'bot',
-        id: Date.now() + 1
-      };
-      setMessages(prev => [...prev, botMessage]);
-    } catch (error) {
-      console.error("Error in sendMessage:", error);
-      const errorMessage = {
-        text: `Sorry, I encountered an error trying to respond. ${error.message}`,
-        sender: 'bot',
-        id: Date.now() + 1
-      };
-      setMessages(prev => [...prev, errorMessage]);
-    } finally {
-      setIsLoading(false);
-    }
+    // No try-catch here, getGeminiResponse now returns error strings
+    const botResponseText = await getGeminiResponse(messageText);
+    const botMessage = {
+      text: botResponseText, // This will be the actual response or an error message string
+      sender: 'bot',
+      id: Date.now() + 1
+    };
+    setMessages(prev => [...prev, botMessage]);
+    setIsLoading(false);
   };
 
-  // Handle quick reply
   const handleQuickReply = (query) => {
     sendMessage(query);
   };
 
-  // Handle key press
   const handleKeyPress = (e) => {
     if (e.key === 'Enter' && !isLoading) {
       e.preventDefault();
@@ -452,12 +464,13 @@ if they need direct password resets(not for access card) or account checks for t
   };
 
   return (
-    <div className={`app ${isDarkMode ? '' : 'light-mode'}`}>
+    // Apply 'light-mode' class directly to the .app div based on isDarkMode state
+    <div className={`app ${!isDarkMode ? 'light-mode' : ''}`}>
       <div className="theme-toggle">
-        <input 
-          type="checkbox" 
-          id="toggle-theme" 
-          checked={!isDarkMode}
+        <input
+          type="checkbox"
+          id="toggle-theme"
+          checked={!isDarkMode} // Checkbox is checked when it's NOT dark mode (i.e., light mode)
           onChange={toggleTheme}
         />
         <label htmlFor="toggle-theme">
@@ -467,6 +480,7 @@ if they need direct password resets(not for access card) or account checks for t
 
       <div className="chat-container">
         <div className="chat-header">
+          {/* Ensure your logo path is correct relative to the public folder or imported */}
           <img src="/src/assets/OAU LOGO.png" alt="INTECU Logo" className="header-logo" />
           <div className="header-text">
             <h1>INTECU Virtual Assistant</h1>
@@ -482,6 +496,7 @@ if they need direct password resets(not for access card) or account checks for t
           ))}
           {isLoading && (
             <div className="message bot">
+              {/* Simple text or a spinner component */}
               <div>Thinking...</div>
             </div>
           )}
@@ -494,6 +509,7 @@ if they need direct password resets(not for access card) or account checks for t
                 key={index}
                 className="quick-reply-btn"
                 onClick={() => handleQuickReply(option.query)}
+                disabled={isLoading} // Disable quick replies while loading
               >
                 {option.text}
               </button>
