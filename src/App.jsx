@@ -125,7 +125,7 @@ Guidelines for your responses:
 
     for (let i = 0; i < lines.length; i++) {
       let line = lines[i];
-      let isUlItem = /^\s*[\*\-\+]\s+(.*)/.exec(line);
+      let isUlItem = /^\s*[*\-+]\s+(.*)/.exec(line);
       let isOlItem = /^\s*\d+\.\s+(.*)/.exec(line);
 
       if (isUlItem) {
@@ -140,7 +140,7 @@ Guidelines for your responses:
         if (inUl) { newHtmlLines.push('</ul>'); inUl = false; }
         if (inOl) { newHtmlLines.push('</ol>'); inOl = false; }
         if (line.trim() !== '') {
-          newHtmlLines.push(line + (i < lines.length - 1 && lines[i + 1].trim() !== '' && !/^\s*([\*\-\+]|\d+\.)\s+/.test(lines[i + 1]) ? '<br>' : ''));
+          newHtmlLines.push(line + (i < lines.length - 1 && lines[i + 1].trim() !== '' && !/^\s*([*+-]|\d+\.)\s+/.test(lines[i + 1]) ? '<br>' : ''));
         }
       }
     }
