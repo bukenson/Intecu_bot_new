@@ -267,7 +267,7 @@ Guidelines for your responses:
 
       <div className="chat-container">
         <div className="chat-header">
-          <img src="/logo.png" alt="INTECU Logo" className="header-logo" />
+          <img src="/src/assets/OAU LOGO.png" alt="INTECU Logo" className="header-logo" />
           <div className="header-text">
             <h1>INTECU Virtual Assistant</h1>
             <p>Your AI partner for networking/internet solutions.</p>
