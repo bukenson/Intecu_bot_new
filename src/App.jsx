@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import './App.css'; // Make sure this CSS file exists and is correctly linked
-
+import oauLogo from "./assets/OAU LOGO.png"
 const App = () => {
   const [messages, setMessages] = useState([]);
   const [userInput, setUserInput] = useState('');
@@ -480,7 +480,7 @@ if they need direct password resets(not for access card) or account checks for t
       <div className="chat-container">
         <div className="chat-header">
           {/* Ensure your logo path is correct relative to the public folder or imported */}
-          <img src="/src/assets/OAU LOGO.png" alt="INTECU Logo" className="header-logo" />
+          <img src={oauLogo} alt="INTECU Logo" className="header-logo" />
           <div className="header-text">
             <h1>INTECU Virtual Assistant</h1>
             <p>Your AI partner for networking/internet solutions.</p>
