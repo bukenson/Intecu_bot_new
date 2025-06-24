@@ -7,7 +7,6 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true); // Default to dark mode
   const [showQuickReplies, setShowQuickReplies] = useState(false);
-  const [welcomeShown, setWelcomeShown] = useState(false);
   const chatBoxRef = useRef(null);
 
   // Quick Reply Options
