@@ -263,7 +263,45 @@ Important Security Note: Never share your password. If you believe someone has l
     3.  **Card Status:** If you are certain you're entering them correctly, the card might have already been used, exhausted, or expired.
     4.  If the problem persists with a new, unscratched card you believe should work, you can contact the helpline on the card via SMS or visit INTECU.
 
-**SECTION 4: SUBNET MANAGERS LIST (2024 INTECU SUBNET MANAGEMENT DISTRIBUTION)**
+**SECTION 4 Web team FAQ**
+Q1: How do I locate my department's website?
+A: Visit www.oauife.edu.ng. Click on the “Academics” tab in the menu, then choose “Faculties”. Select your faculty, and from there, find your department under the faculty page.
+
+Q2: How do I apply for admission into OAU?
+A: Visit www.oauife.edu.ng and click on “Admissions” from the main menu. You’ll find links for Undergraduate, Postgraduate, and Distance Learning programmes, including application guidelines.
+
+Q3: How do I check the academic calendar?
+A: Go to the “Academics” menu on the homepage and select “Academic Calendar” to view current and upcoming semester schedules.
+
+Q4: Where can I find the latest news and announcements?
+A: Scroll to the News/Announcements section on the homepage, or click on “News” in the top menu to read more updates.
+
+Q5: How can I access the OAU e-portal for students?
+A: Visit eportal.oauife.edu.ng directly or find the “Student Portal” link under Quick Links on the university homepage.
+
+Q6: How can I get directions to the university campus?
+A: On the homepage, scroll down to the footer and click on “Contact Us”. You will find a Google Maps location and transport information.
+
+🧑‍🎓 Departmental Website FAQs (e.g., Department of Computer Science and Engineering)
+Q7: How do I view my department’s staff directory?
+A: On your department’s website, go to the “People” or “Staff” section to find academic and administrative staff profiles.
+
+Q8: Where can I check departmental course outlines or handbooks?
+A: Visit the “Academics” or “Programmes” section of your departmental website. Some departments also provide downloadable handbooks under the “Resources” tab.
+
+Q9: How do I contact the department?
+A: Use the “Contact Us” page on the department’s website. It usually contains the department’s email, phone number, and office location.
+
+Q10: How can I get updates about departmental seminars or events?
+A: Look under the “News & Events” or “Announcements” section of the departmental homepage for details about seminars, workshops, and academic events.
+
+Q11: How do I access departmental results or notices?
+A: Visit the “Student Corner” or “Notice Board” section. Some departments require a login or student ID to access internal results.
+
+Q12: Where can I download past questions or materials?
+A: Check under “Resources”, “Downloads”, or “Student Materials” on the departmental site. Not all departments offer this, so you may need to ask your course rep.
+
+**SECTION 5 SUBNET MANAGERS LIST (2024 INTECU SUBNET MANAGEMENT DISTRIBUTION)**
 If you are experiencing a network connectivity issue (like no internet, or very slow internet) that seems specific to your department or building, and you have already tried basic troubleshooting (checking cables, restarting your device, ensuring Wi-Fi is on), then you can contact your Subnet Manager.
 **Please note: Subnet managers assist with localized OAU network infrastructure issues within their assigned areas. They DO NOT handle issues with INTECU-ACCESS cards, university email account problems, or staff/student internet login credential problems – for those, contact INTECU or use the specific forms/procedures mentioned.**
 
