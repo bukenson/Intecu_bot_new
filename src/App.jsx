@@ -479,14 +479,14 @@ if they need direct password resets(not for access card) or account checks for t
 
   const getGeminiResponse = async (userMessage) => {
     // IMPORTANT: Replace with your actual API Key or use environment variables
-    const API_KEY = "AIzaSyBhV2QLjzgIhjZPrcKE-cXE6c95ytt8tOo"; // For Vite/Create React App
+    const API_KEY = "AIzaSyA8u-c4oEHcdncTAEItojS7QXguUd_dqYk"; // For Vite/Create React App
 
     if (!API_KEY) {
       // Do not throw error here, instead return a message to the user
       return "API Key not configured. The admin needs to set it up for me to work!";
     }
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${API_KEY}`;
+const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
 
     const payload = {
       contents: [{ parts: [{ text: SYSTEM_INSTRUCTION }, { text: `User query: ${userMessage}` }] }],
